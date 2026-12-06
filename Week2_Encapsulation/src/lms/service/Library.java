@@ -20,14 +20,14 @@ public class Library {
     public void listItems() {
         System.out.println("--- Items in the library ---");
         for (LibraryItem item : items) {
-            System.out.println(item);
+            System.out.println(item.toString());
         }
     }
 
     public void listMembers() {
         System.out.println("--- Registered members ---");
         for (Member member : members) {
-            System.out.println(member);
+            System.out.println(member.toString());
         }
     }
 
