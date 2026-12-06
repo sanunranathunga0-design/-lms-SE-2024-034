@@ -11,39 +11,26 @@ public abstract class LibraryItem {
         this.isBorrowed = false;
     }
 
-    public String getId() {
-        return id;
-    }
+    public String getId() { return id; }
+    public String getTitle() { return title; }
+    public boolean isBorrowed() { return isBorrowed; }
 
     public void setId(String id) {
-        if (id == null || id.isBlank()) {
+        if (id == null || id.trim().isEmpty()) {
             throw new IllegalArgumentException("Id cannot be blank");
         }
         this.id = id;
     }
 
-    public String getTitle() {
-        return title;
-    }
-
     public void setTitle(String title) {
-        if (title == null || title.isBlank()) {
+        if (title == null || title.trim().isEmpty()) {
             throw new IllegalArgumentException("Title cannot be blank");
         }
         this.title = title;
     }
 
-    public boolean isBorrowed() {
-        return isBorrowed;
-    }
-
-    public void borrowItem() {
-        this.isBorrowed = true;
-    }
-
-    public void returnItem() {
-        this.isBorrowed = false;
-    }
+    public void borrowItem() { this.isBorrowed = true; }
+    public void returnItem() { this.isBorrowed = false; }
 
     public double calculateLateFee(int daysLate) {
         return daysLate * 10.0;
@@ -51,10 +38,6 @@ public abstract class LibraryItem {
 
     @Override
     public String toString() {
-        return getClass().getSimpleName() + "{" +
-                "id='" + id + '\'' +
-                ", title='" + title + '\'' +
-                ", borrowed=" + isBorrowed +
-                '}';
+        return getClass().getSimpleName() + "(id='" + id + "', title='" + title + "', borrowed=" + isBorrowed + ")";
     }
 }
