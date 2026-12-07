@@ -27,7 +27,7 @@ public class Main {
         try {
             new Book("B003", "", "Unknown");
         } catch (IllegalArgumentException e) {
-            System.out.println("Rejected invalid book: " + e.getMessage());
+            System.out.println("Rejected invalid book : " + e.getMessage());
         }
     }
 }
